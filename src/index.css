@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas-width: 960px;
+  --canvas-height: 540px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+.dark body {
+  background-color: #0f172a;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Canvas Container */
+.canvas-container {
+  position: relative;
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+}
+
+/* Selection Box */
+.selection-box {
+  border: 2px solid #4f46e5;
+  background: rgba(79, 70, 229, 0.1);
+}
+
+/* Resize Handles */
+.resize-handle {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border: 2px solid #4f46e5;
+  border-radius: 2px;
+  position: absolute;
+  z-index: 10;
+}
+
+.resize-handle:hover {
+  background: #4f46e5;
+}
+
+/* Grid Overlay */
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Slide Thumbnail */
+.slide-thumbnail {
+  transition: all 0.2s ease;
+}
+
+.slide-thumbnail:hover {
+  transform: scale(1.02);
+}
+
+.slide-thumbnail.active {
+  ring: 2px solid #4f46e5;
+}
+
+/* Tool Button */
+.tool-button {
+  @apply p-2 rounded-lg transition-all duration-200;
+}
+
+.tool-button:hover {
+  @apply bg-gray-100 dark:bg-gray-700;
+}
+
+.tool-button.active {
+  @apply bg-primary-100 text-primary-600 dark:bg-primary-900 dark:text-primary-400;
+}
+
+/* Panel */
+.panel {
+  @apply bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg shadow-soft;
+}
+
+/* Input */
+.input {
+  @apply w-full px-3 py-2 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-lg;
+  @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  @apply text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500;
+}
+
+/* Button */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-slate-700 dark:text-gray-200 dark:hover:bg-slate-600;
+  @apply focus:ring-gray-500;
+}
+
+.btn-accent {
+  @apply bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500;
+}
+
+.btn-ghost {
+  @apply text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-slate-700;
+}
+
+/* Dropdown */
+.dropdown {
+  @apply absolute z-50 mt-1 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700;
+  @apply rounded-lg shadow-medium py-1 min-w-[160px];
+}
+
+.dropdown-item {
+  @apply px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700;
+  @apply cursor-pointer transition-colors;
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply bg-white dark:bg-slate-800 rounded-xl shadow-xl max-h-[90vh] overflow-auto;
+  @apply animate-scale-in;
+}
+
+/* Toast */
+.toast {
+  @apply px-4 py-3 rounded-lg shadow-medium animate-slide-up;
+}
+
+.toast-success {
+  @apply bg-accent-500 text-white;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white;
+}
+
+.toast-info {
+  @apply bg-primary-500 text-white;
+}
+
+/* Fabric.js Overrides */
+.canvas-container canvas {
+  border-radius: 4px;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(79, 70, 229, 0.2);
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton Loading */
+.skeleton {
+  @apply bg-gray-200 dark:bg-slate-700 animate-pulse rounded;
+}
+
+/* Color Picker */
+.color-swatch {
+  @apply w-6 h-6 rounded border border-gray-300 dark:border-slate-600 cursor-pointer;
+  @apply hover:scale-110 transition-transform;
+}
+
+/* Font Preview */
+.font-preview {
+  @apply text-lg leading-tight;
+}
+
+/* Drag Handle */
+.drag-handle {
+  @apply cursor-grab active:cursor-grabbing;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-xs text-white bg-gray-900 rounded;
+  @apply pointer-events-none opacity-0 transition-opacity;
+}
+
+.tooltip.show {
+  @apply opacity-100;
+}
+
+/* Context Menu */
+.context-menu {
+  @apply fixed z-50 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700;
+  @apply rounded-lg shadow-medium py-1 min-w-[180px];
+}
+
+.context-menu-item {
+  @apply flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-gray-200;
+  @apply hover:bg-gray-100 dark:hover:bg-slate-700 cursor-pointer;
+}
+
+.context-menu-divider {
+  @apply h-px bg-gray-200 dark:bg-slate-700 my-1;
+}
+
+/* Tab */
+.tab {
+  @apply px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400;
+  @apply border-b-2 border-transparent transition-colors cursor-pointer;
+}
+
+.tab:hover {
+  @apply text-gray-900 dark:text-gray-200;
+}
+
+.tab.active {
+  @apply text-primary-600 dark:text-primary-400 border-primary-600 dark:border-primary-400;
+}
+
+/* Sidebar Panel Animation */
+.sidebar-panel {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+.sidebar-panel-enter {
+  @apply opacity-0 translate-x-4;
+}
+
+.sidebar-panel-enter-active {
+  @apply opacity-100 translate-x-0;
+}

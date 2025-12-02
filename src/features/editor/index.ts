@@ -1,0 +1,11 @@
+export { EditorHeader } from './components/EditorHeader';
+export { SlidePanel } from './components/SlidePanel';
+export { CanvasArea } from './components/CanvasArea';
+export { SlideCanvas } from './components/SlideCanvas';
+export { CanvasElement } from './components/CanvasElement';
+export { CanvasToolbar } from './components/CanvasToolbar';
+export { PropertiesPanel } from './components/PropertiesPanel';
+export { ResourcesPanel } from './components/ResourcesPanel';
+export { ResizeHandles } from './components/ResizeHandles';
+export { SelectionBox } from './components/SelectionBox';
+export { ZoomControls } from './components/ZoomControls';
